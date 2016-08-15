@@ -23,5 +23,4 @@
    ```
    您也可以使用 [gfwlist2dnsmasq][2] 更方便的生成 dnsmasq 配置文件
 
- [1]: https://github.com/aa65535/openwrt-shadowsocks/commit/d8d43e0
  [2]: https://github.com/cokebar/gfwlist2dnsmasq
