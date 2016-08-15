@@ -48,6 +48,6 @@
  type             | 代理类型, `[b.直接连接 g.全局代理 n.正常代理]`
 
   [2]: http://wiki.openwrt.org/doc/uci
-  [3]: https://github.com/aa65535/luci-app-shadowsocks/wiki/Encrypt-method
-  [4]: https://github.com/aa65535/luci-app-shadowsocks/wiki/LuCI-Access-Control
+  [3]: https://github.com/shadowsocks/luci-app-shadowsocks/wiki/Encrypt-method
+  [4]: https://github.com/shadowsocks/luci-app-shadowsocks/wiki/LuCI-Access-Control
 

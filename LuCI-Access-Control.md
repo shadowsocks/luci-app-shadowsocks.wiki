@@ -36,7 +36,3 @@
 
   - 启用  
     >设置是否启用此条主机行为规则  
-
-
- [2]: https://github.com/aa65535/openwrt-dist-luci
- [C]: http://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing
