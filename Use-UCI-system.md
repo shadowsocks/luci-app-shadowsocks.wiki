@@ -1,6 +1,3 @@
-项目从 [709f931][0] 开始改为使用 UCI 配置各项功能  
-项目在 [2c8d01a][1] 时修改了 UCI 配置文件的结构  
-
 当前的UCI配置文件根据类型分为四节
 
 ####global 全局设置
@@ -50,9 +47,7 @@
  host             | 主机 IP
  type             | 代理类型, `[b.直接连接 g.全局代理 n.正常代理]`
 
-  [0]: https://github.com/aa65535/openwrt-shadowsocks/commit/709f931
-  [1]: https://github.com/aa65535/openwrt-shadowsocks/commit/2c8d01a
   [2]: http://wiki.openwrt.org/doc/uci
-  [3]: https://github.com/shadowsocks/openwrt-shadowsocks/wiki/Encrypt-method
-  [4]: https://github.com/shadowsocks/openwrt-shadowsocks/wiki/LuCI-Access-Control
+  [3]: https://github.com/aa65535/luci-app-shadowsocks/wiki/Encrypt-method
+  [4]: https://github.com/aa65535/luci-app-shadowsocks/wiki/LuCI-Access-Control
 
