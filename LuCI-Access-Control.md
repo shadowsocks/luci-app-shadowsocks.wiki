@@ -1,5 +1,3 @@
-**注意:** 此功能在 [709f931][1] 之后可用，且需要安装 [LuCI][2] 。
-
 关于 LuCI 中的 **访问控制**:
 
  - 外网区域
@@ -40,6 +38,5 @@
     >设置是否启用此条主机行为规则  
 
 
- [1]: https://github.com/aa65535/openwrt-shadowsocks/commit/709f931
  [2]: https://github.com/aa65535/openwrt-dist-luci
  [C]: http://en.wikipedia.org/wiki/Classless_Inter-Domain_Routing
