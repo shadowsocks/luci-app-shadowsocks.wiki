@@ -12,7 +12,8 @@ A2. 因为一直以来都是 `shadowsocks-libev-spec` 搭配 `luci-app-shadowsoc
 而 `shadowsocks-libev-spec` 中包含了 [shadowsocks-libev][2] 的 Openwrt 二进制文件和 `ss-rules` 等功能增强相关文件,
 但是 `shadowsocks-libev` 与 `ss-rules` 等功能的推进与更新并不是同步的, 反而与 `luci-app-shadowsocks-spec` 有很强关联性.  
 所以综合考虑，将 `shadowsocks-libev-spec` 中的属于 [shadowsocks-libev][2] 的二进制拆分出去,
-将余下的功能合并到 `luci-app-shadowsocks-spec` 中, 也就是现在的 `luci-app-shadowsocks`.
+将余下的功能合并到 `luci-app-shadowsocks-spec` 中, 也就是现在的 `luci-app-shadowsocks`.  
+将 `shadowsocks-libev-spec` 拆分更方便版本的迭代, 维护也更加方便, 用户也可以选择配合自己编译的 `ss-{redir,tunnel}`.
 
 ###Q3.  `shadowsocks-libev-spec` 和 `luci-app-shadowsocks-spec` 还会继续维护吗？  
 A3. `shadowsocks-libev-spec` 不再维护, 但是 [openwrt-shadowsocks][3] 项目会继续存在,
@@ -20,33 +21,39 @@ A3. `shadowsocks-libev-spec` 不再维护, 但是 [openwrt-shadowsocks][3] 项�
 同时 [openwrt-dist-luci][0] 这个项目也没有维护的必要了.  
 
 ###Q4. 如何从 `shadowsocks-libev-spec` 和 `luci-app-shadowsocks-spec` 更新到本项目？  
-A4. 可以按照以下几步更新:
+A4. 可以按照以下几步更新, 第一步和第四步只需要做其中一个:
 
  1. 复制需要的二进制文件（可选）  
  
- ```
- cp -a /usr/bin/ss{tunnel /usr/sbin/
+ ```sh
+ cp -a /usr/bin/ss-tunnel /usr/sbin/
  cp -a /usr/bin/ss-redir /usr/sbin/
  ```
 
  2. 卸载 `shadowsocks-libev-spec` 和 `luci-app-shadowsocks-spec`  
  
- ```
+ ```sh
  opkg remove shadowsocks-libev-spec
  opkg remove luci-app-shadowsocks-spec
  ```
 
  3. [下载](https://github.com/shadowsocks/luci-app-shadowsocks/releases)并安装 `luci-app-shadowsocks`  
  
- ```
+ ```sh
  opkg install luci-app-shadowsocks_x.x.x-x_all.ipk
  ```
 
- 4. 如果没做「复制需要的二进制文件」这一步, 需要[下载](https://github.com/shadowsocks/openwrt-shadowsocks/releases/tag/v2.4.8-3)并安装 `shadowsocks-libev`, 否则不需要这步操作  
+ 4. [下载](https://github.com/shadowsocks/openwrt-shadowsocks/releases/tag/v2.4.8-3)并安装 `shadowsocks-libev`（可选）  
  
- ```
+ ```sh
  opkg install shadowsocks-libev_x.x.x-x_xxxx.ipk
  ```
+
+更新之后之前的配置文件依然可用, 如果 LuCI 中「端口转发」部分显示 `尚无任何配置`, 可以执行以下命令解决  
+
+```sh
+sed -i 's#udp_forward#port_forward#' /etc/config/shadowsocks
+```
 
  [0]: https://github.com/aa65535/openwrt-dist-luci
  [1]: https://github.com/shadowsocks/openwrt-shadowsocks/tree/spec
