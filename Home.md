@@ -21,7 +21,7 @@ A3. `shadowsocks-libev-spec` 不再维护, 但是 [openwrt-shadowsocks][3] 项�
 同时 [openwrt-dist-luci][0] 这个项目也没有维护的必要了.  
 
 ###Q4. 如何从 `shadowsocks-libev-spec` 和 `luci-app-shadowsocks-spec` 更新到本项目？  
-A4. 可以按照以下几步更新, 第一步和第四步只需要做其中一个:
+A4. 可以按照以下几步更新, 第一步和第三步只需要做其中一个:
 
  1. 复制需要的二进制文件（可选）  
  
@@ -37,16 +37,16 @@ A4. 可以按照以下几步更新, 第一步和第四步只需要做其中一�
  opkg remove luci-app-shadowsocks-spec
  ```
 
- 3. [下载](https://github.com/shadowsocks/luci-app-shadowsocks/releases)并安装 `luci-app-shadowsocks`  
- 
- ```sh
- opkg install luci-app-shadowsocks_x.x.x-x_all.ipk
- ```
-
- 4. [下载](https://github.com/shadowsocks/openwrt-shadowsocks/releases/tag/v2.4.8-3)并安装 `shadowsocks-libev`（可选）  
+ 3. [下载](https://github.com/shadowsocks/openwrt-shadowsocks/releases/tag/v2.4.8-3)并安装 `shadowsocks-libev`（可选）  
  
  ```sh
  opkg install shadowsocks-libev_x.x.x-x_xxxx.ipk
+ ```
+
+ 4. [下载](https://github.com/shadowsocks/luci-app-shadowsocks/releases)并安装 `luci-app-shadowsocks`  
+ 
+ ```sh
+ opkg install luci-app-shadowsocks_x.x.x-x_all.ipk
  ```
 
 更新之后之前的配置文件依然可用, 如果 LuCI 中「端口转发」部分显示 `尚无任何配置`, 可以执行以下命令解决  
