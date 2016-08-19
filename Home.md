@@ -49,6 +49,12 @@ A4. 可以按照以下几步更新, 第一步和第三步只需要做其中一�
  opkg install luci-app-shadowsocks_x.x.x-x_all.ipk
  ```
 
+ 5. 清理页面缓存  
+ 
+ ```sh
+ rm -rf /tmp/luci-*
+ ```
+
 更新之后之前的配置文件依然可用, 如果 LuCI 中「端口转发」部分显示 `尚无任何配置`, 可以执行以下命令解决  
 
 ```sh
