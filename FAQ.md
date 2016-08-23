@@ -35,13 +35,13 @@ A4. 可以按照以下几步更新, 第一步和第三步只需要做其中一�
  opkg remove luci-app-shadowsocks-spec
  ```
 
- 3. [下载](https://github.com/shadowsocks/openwrt-shadowsocks/releases/tag/v2.4.8-3)并安装 `shadowsocks-libev`（可选）  
+ 3. [下载](https://dl.bintray.com/aa65535/opkg/shadowsocks-libev/)并安装 `shadowsocks-libev`（可选）  
  
  ```sh
  opkg install shadowsocks-libev_x.x.x-x_xxxx.ipk
  ```
 
- 4. [下载](https://github.com/shadowsocks/luci-app-shadowsocks/releases)并安装 `luci-app-shadowsocks`  
+ 4. [下载](https://dl.bintray.com/aa65535/opkg/luci-app-shadowsocks/)并安装 `luci-app-shadowsocks`  
  
  ```sh
  opkg install luci-app-shadowsocks_x.x.x-x_all.ipk
