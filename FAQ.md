@@ -50,7 +50,7 @@ A4. 可以按照以下几步更新, 第一步和第三步只需要做其中一�
  5. 清理页面缓存  
  
  ```sh
- rm -rf /tmp/luci-*
+ rm -rf /tmp/luci-modulecache /tmp/luci-indexcache
  ```
 
 更新之后之前的配置文件依然可用, 如果有部分节点显示 `尚无任何配置`, 可以执行以下命令解决  
