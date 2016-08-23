@@ -53,10 +53,12 @@ A4. 可以按照以下几步更新, 第一步和第三步只需要做其中一�
  rm -rf /tmp/luci-*
  ```
 
-更新之后之前的配置文件依然可用, 如果 LuCI 中「端口转发」部分显示 `尚无任何配置`, 可以执行以下命令解决  
+更新之后之前的配置文件依然可用, 如果有部分节点显示 `尚无任何配置`, 可以执行以下命令解决  
 
 ```sh
 sed -i 's#udp_forward#port_forward#' /etc/config/shadowsocks
+sed -i 's#config global#config transparent_proxy#' /etc/config/shadowsocks
+echo -e "\nconfig socks5_proxy\n" >>/etc/config/shadowsocks
 ```
 
  [0]: https://github.com/aa65535/openwrt-dist-luci
