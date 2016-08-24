@@ -1,13 +1,29 @@
 当前的UCI配置文件根据类型分为四节
 
-####global 全局设置
+####transparent_proxy 透明代理
 
  Option           | Description
  -----------------|-----------------------------------
- global_server    | 全局服务器, 值为具体的servers节的名称, 如果为 `nil` 则停用SS
- udp_relay_server | 可选, 值为具体的servers节的名称, `same` 表示使用`global_server`
+ main_server      | 主服务器, 值为具体的servers节的名称, 如果为 `nil` 则停用透明代理
+ udp_relay_server | UDP服务器, 选择后可启用 UDP 代理功能, `same` 表示使用`main_server`
+ local_port       | 透明代理所使用的本地端口
 
-####servers 服务器配置(可以有多个)
+####socks5_proxy SOCKS5代理
+
+ Option           | Description
+ -----------------|-----------------------------------
+ server           | 服务器, 值为具体的servers节的名称, 如果为 `nil` 则停用SOCKS5代理
+ local_port       | SOCKS5代理所使用的本地端口
+
+####port_forward 端口转发
+
+ Option           | Description
+ -----------------|-----------------------------------
+ server           | 服务器, 值为具体的servers节的名称, 如果为 `nil` 则停用端口转发
+ local_port       | 端口转发所使用的本地端口
+ destination      | 目标地址, 注意是 `addr:port` 的格式
+
+####servers 服务器配置
 
  Option           | Description
  -----------------|-----------------------------------
@@ -15,18 +31,9 @@
  auth             | 一次验证开关 `[0.关闭 1.开启]`, 需要服务端同时支持此功能
  server           | 服务器IP地址
  server_port      | 服务器端口
- local_port       | 本地端口
  timeout          | 连接超时
  password         | 密码
- encrypt_method   | [加密方式][3], 当使用 `polarssl` 加密库时有部分加密方式不支持
-
-####port_forward 端口转发
-
- Option           | Description
- -----------------|-----------------------------------
- enable           | 开关 `[0.关闭 1.开启]`
- local_port       | 本地端口
- destination      | 目标地址, 注意是 `addr:port` 的格式
+ encrypt_method   | [加密方式][3]
 
 ####access_control 访问控制 ([参考链接][4])
 
