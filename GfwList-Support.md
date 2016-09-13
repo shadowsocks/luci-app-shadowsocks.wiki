@@ -23,4 +23,8 @@
    ```
    您也可以使用 [gfwlist2dnsmasq][2] 更方便的生成 dnsmasq 配置文件
 
+##补充说明
+
+每次重启 shadowsocks 后 `ss_spec_dst_fw` 都会被销毁重建, 所以您需要在每次重启 shadowsocks 后重启 Dnsmasq 以及将下游设备的 DNS 缓存清空, 使 Dnsmasq 可以重新将查询结果保存到 `ss_spec_dst_fw` 中.
+
  [2]: https://github.com/cokebar/gfwlist2dnsmasq
