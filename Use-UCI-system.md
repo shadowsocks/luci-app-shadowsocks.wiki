@@ -42,7 +42,7 @@
  wan_bp_list      | 被忽略IP列表, 可使用CHNRoute格式的文件或者`/dev/null`
  wan_bp_ips       | 额外被忽略的WAN IP, 设置多个时使用 `add_list` 选项
  wan_fw_ips       | 强制走代理的WAN IP, 设置多个时使用 `add_list` 选项
- self_proxy       | 路由器自身流量是否走 ss 代理 `[0.不使用代理 1.正常代理 2.全局代理]`
+ self_proxy       | 路由器自身 TCP 流量是否走 ss 代理 `[0.不使用代理 1.正常代理 2.全局代理]`
  lan_ifaces       | 内网接口名称, 多个值使用空格隔开
  lan_target       | 内网默认代理类型, [SS_SPEC_WAN_AC.正常代理 RETURN.直接连接 SS_SPEC_WAN_FW.全局代理]
  ipt_ext          | iptables 的附加参数, 请小心设置
