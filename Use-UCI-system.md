@@ -1,5 +1,11 @@
 当前的UCI配置文件根据类型可分为六类
 
+####general 全局设置
+
+ Option           | Description
+ -----------------|-----------------------------------
+ startup_delay    | 自启动延迟时间（秒）
+
 ####transparent_proxy 透明代理
 
  Option           | Description
@@ -34,6 +40,7 @@
  timeout          | 连接超时
  password         | 密码
  encrypt_method   | [加密方式][3]
+ plugin           | [插件及其参数][5]
 
 ####access_control 访问控制 ([参考链接][4])
 
@@ -58,4 +65,5 @@
   [2]: http://wiki.openwrt.org/doc/uci
   [3]: https://github.com/shadowsocks/luci-app-shadowsocks/wiki/Encrypt-method
   [4]: https://github.com/shadowsocks/luci-app-shadowsocks/wiki/LuCI-Access-Control
+  [5]: https://github.com/shadowsocks/shadowsocks-org/issues/28
 
