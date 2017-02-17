@@ -70,3 +70,8 @@
 -h
     打印帮助信息并退出
 ```
+
+流程图
+---
+
+![iptables](https://cloud.githubusercontent.com/assets/5417786/23065089/abfa8ec6-f54e-11e6-8973-536a78393580.png)
