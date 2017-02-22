@@ -40,7 +40,8 @@
  timeout          | 连接超时
  password         | 密码
  encrypt_method   | [加密方式][3]
- plugin           | [插件及其参数][5]
+ plugin           | [插件名称][5]
+ plugin_opts      | [插件参数][5]
 
 ####access_control 访问控制 ([参考链接][4])
 
@@ -48,6 +49,7 @@
  -----------------|-----------------------------------
  wan_bp_list      | 被忽略IP列表, 可使用CHNRoute格式的文件或者`/dev/null`
  wan_bp_ips       | 额外被忽略的WAN IP, 设置多个时使用 `add_list` 选项
+ wan_fw_list      | 强制走代理的IP列表, 可以是`/dev/null`
  wan_fw_ips       | 强制走代理的WAN IP, 设置多个时使用 `add_list` 选项
  self_proxy       | 路由器自身 TCP 流量是否走 ss 代理 `[0.不使用代理 1.正常代理 2.全局代理]`
  lan_ifaces       | 内网接口名称, 多个值使用空格隔开
