@@ -10,24 +10,27 @@
 
  Option           | Description
  -----------------|-----------------------------------
- main_server      | 主服务器, 值为具体的servers节的名称, 如果为 `nil` 则停用透明代理
- udp_relay_server | UDP服务器, 选择后可启用 UDP 代理功能, `same` 表示使用`main_server`
+ main_server      | 主服务器, 值为具体的 servers 节的名称, 如果为 `nil` 则停用透明代理
+ udp_relay_server | UDP 服务器, 选择后可启用 UDP 代理功能, `same` 表示使用 `main_server`
  local_port       | 透明代理所使用的本地端口
+ mtu              | 当前网络的 MTU 值
 
-####socks5_proxy SOCKS5代理
+####socks5_proxy SOCKS5 代理
 
  Option           | Description
  -----------------|-----------------------------------
- server           | 服务器, 值为具体的servers节的名称, 如果为 `nil` 则停用SOCKS5代理
- local_port       | SOCKS5代理所使用的本地端口
+ server           | 服务器, 值为具体的 servers 节的名称, 如果为 `nil` 则停用 SOCKS5 代理
+ local_port       | SOCKS5 代理所使用的本地端口
+ mtu              | 当前网络的 MTU 值
 
 ####port_forward 端口转发
 
  Option           | Description
  -----------------|-----------------------------------
- server           | 服务器, 值为具体的servers节的名称, 如果为 `nil` 则停用端口转发
+ server           | 服务器, 值为具体的 servers 节的名称, 如果为 `nil` 则停用端口转发
  local_port       | 端口转发所使用的本地端口
  destination      | 目标地址, 注意是 `addr:port` 的格式
+ mtu              | 当前网络的 MTU 值
 
 ####servers 服务器配置
 
@@ -35,10 +38,11 @@
  -----------------|-----------------------------------
  alias            | 可选, 服务器别名, 用于在服务器选择列表中显示
  auth             | 一次验证开关 `[0.关闭 1.开启]`, 需要服务端同时支持此功能
- server           | 服务器IP地址
+ server           | 服务器 IP 地址
  server_port      | 服务器端口
  timeout          | 连接超时
  password         | 密码
+ key              | 直接密钥, 为 base64 字符串
  encrypt_method   | [加密方式][3]
  plugin           | [插件名称][5]
  plugin_opts      | [插件参数][5]
@@ -47,10 +51,10 @@
 
  Option           | Description
  -----------------|-----------------------------------
- wan_bp_list      | 被忽略IP列表, 可使用CHNRoute格式的文件或者`/dev/null`
- wan_bp_ips       | 额外被忽略的WAN IP, 设置多个时使用 `add_list` 选项
- wan_fw_list      | 强制走代理的IP列表, 可以是`/dev/null`
- wan_fw_ips       | 强制走代理的WAN IP, 设置多个时使用 `add_list` 选项
+ wan_bp_list      | 被忽略 IP 列表, 可使用 CHNRoute 格式的文件或者 `/dev/null`
+ wan_bp_ips       | 额外被忽略的 WAN IP, 设置多个时使用 `add_list` 选项
+ wan_fw_list      | 强制走代理的 IP 列表, 可以是 `/dev/null`
+ wan_fw_ips       | 强制走代理的 WAN IP, 设置多个时使用 `add_list` 选项
  self_proxy       | 路由器自身 TCP 流量是否走 ss 代理 `[0.不使用代理 1.正常代理 2.全局代理]`
  lan_ifaces       | 内网接口名称, 多个值使用空格隔开
  lan_target       | 内网默认代理类型, [SS_SPEC_WAN_AC.正常代理 RETURN.直接连接 SS_SPEC_WAN_FW.全局代理]
