@@ -1,5 +1,4 @@
  - [FAQ](https://github.com/shadowsocks/luci-app-shadowsocks/wiki/FAQ)
- - [加密方式介绍](https://github.com/shadowsocks/luci-app-shadowsocks/wiki/Encrypt-method)
  - [加密方式速度对照表](https://github.com/shadowsocks/luci-app-shadowsocks/wiki/Bandwidth-of-encrypt-method)
  - [UCI 设置介绍](https://github.com/shadowsocks/luci-app-shadowsocks/wiki/Use-UCI-system)
  - [LuCI 的访问控制设置](https://github.com/shadowsocks/luci-app-shadowsocks/wiki/LuCI-Access-Control)
