@@ -16,7 +16,7 @@ A2. 因为一直以来都是 `shadowsocks-libev-spec` 搭配 `luci-app-shadowsoc
 ###Q3.  `shadowsocks-libev-spec` 和 `luci-app-shadowsocks-spec` 还会继续维护吗？  
 A3. `shadowsocks-libev-spec` 不再维护, 但是 [openwrt-shadowsocks][3] 项目会继续存在,
 用于 [shadowsocks-libev][2] 的 Openwrt 二进制发布.  
-同时 [openwrt-dist-luci][0] 这个项目也没有维护的必要了.  
+同时 `luci-app-shadowsocks-spec` 从 [openwrt-dist-luci][0] 这个项目移除.  
 
 ###Q4. 如何从 `shadowsocks-libev-spec` 和 `luci-app-shadowsocks-spec` 更新到本项目？  
 A4. 可以按照以下几步更新, 第一步和第三步只需要做其中一个:
