@@ -11,23 +11,30 @@
    「额外被忽略IP」 设置为 `0.0.0.0/1` 和 `128.0.0.0/1`
 
  2. 对于 GfwList 中的 IP 地址, 可以直接添加到「强制走代理IP」里  
-   也可以直接编辑 `/etc/config/shadowsocks` 文件，在 `access_control`节下面添加类似如下内容
-   ```
-   list wan_fw_ips '123.123.123.123'
-   ```
+   也可以保存为一个 IP 列表文件后将列表文件路径填到「走代理IP列表」里  
 
  3. 对于 GfwList 中的域名, 新建一个 dnsmasq 的配置文件, 里面写入类似如下的内容  
    ```
    # 使用不受污染干扰的 DNS 解析该域名
    server=/google.com/127.0.0.1#5353
-   # 将解析出来的结果保存到名为 ss_spec_dst_fw 的 ipset 表中
-   ipset=/google.com/ss_spec_dst_fw
+   # 将解析出来的结果保存到名为 gfwlist 的 ipset 表中
+   ipset=/google.com/gfwlist
    ```
    您也可以使用 [gfwlist2dnsmasq][2] 更方便的生成 dnsmasq 配置文件
+
+ 4. 然后依次执行以下命令
+   ```sh
+   ipset create gfwlist hash:ip
+   iptables -t nat -I SS_SPEC_WAN_AC 1 -m set --match-set gfwlist dst -j SS_SPEC_WAN_FW
+   /etc/init.d/dnsmasq restart
+   ```
 
 补充说明
 ---
 
-每次重启 shadowsocks 后 `ss_spec_dst_fw` 都会被销毁重建, 所以您需要在每次重启 shadowsocks 后重启 Dnsmasq 以及将下游设备的 DNS 缓存清空, 使 Dnsmasq 可以重新将查询结果保存到 `ss_spec_dst_fw` 中.
+每次重启 shadowsocks 后 `SS_SPEC_WAN_AC` 都会被销毁重建, 所以您需要在每次重启 shadowsocks 后执行以下命令
+```sh
+iptables -t nat -I SS_SPEC_WAN_AC 1 -m set --match-set gfwlist dst -j SS_SPEC_WAN_FW
+```
 
  [2]: https://github.com/cokebar/gfwlist2dnsmasq
