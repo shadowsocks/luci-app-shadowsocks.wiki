@@ -1,8 +1,10 @@
-##原理
+原理
+---
 
 此功能是访问控制功能的扩展应用, 在 ipset `ss_spec_dst_bp` 中设置 `0.0.0.0/1` 和 `128.0.0.0/1` 后, 所有 IP 都不使用 SS 代理了, 而 ipset `ss_spec_dst_fw` 中的 IP 是会被强制使用 SS 代理的, 且 `ss_spec_dst_fw` 的优先级要高于 `ss_spec_dst_bp`, 所有可以达到使用 GfwList 的目的.  
 
-##使用
+使用
+---
 
  1. 进入 Luci 界面 -> 访问控制 -> 外网区域  
    「被忽略IP列表」 选择留空(/dev/null)  
@@ -23,7 +25,8 @@
    ```
    您也可以使用 [gfwlist2dnsmasq][2] 更方便的生成 dnsmasq 配置文件
 
-##补充说明
+补充说明
+---
 
 每次重启 shadowsocks 后 `ss_spec_dst_fw` 都会被销毁重建, 所以您需要在每次重启 shadowsocks 后重启 Dnsmasq 以及将下游设备的 DNS 缓存清空, 使 Dnsmasq 可以重新将查询结果保存到 `ss_spec_dst_fw` 中.
 
