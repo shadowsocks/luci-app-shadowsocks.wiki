@@ -1,12 +1,14 @@
 当前的UCI配置文件根据类型可分为六类
 
-####general 全局设置
+general 全局设置
+---
 
  Option           | Description
  -----------------|-----------------------------------
  startup_delay    | 自启动延迟时间（秒）
 
-####transparent_proxy 透明代理
+transparent_proxy 透明代理
+---
 
  Option           | Description
  -----------------|-----------------------------------
@@ -15,7 +17,8 @@
  local_port       | 透明代理所使用的本地端口
  mtu              | 当前网络的 MTU 值
 
-####socks5_proxy SOCKS5 代理
+socks5_proxy SOCKS5 代理
+---
 
  Option           | Description
  -----------------|-----------------------------------
@@ -23,7 +26,8 @@
  local_port       | SOCKS5 代理所使用的本地端口
  mtu              | 当前网络的 MTU 值
 
-####port_forward 端口转发
+port_forward 端口转发
+---
 
  Option           | Description
  -----------------|-----------------------------------
@@ -32,7 +36,8 @@
  destination      | 目标地址, 注意是 `addr:port` 的格式
  mtu              | 当前网络的 MTU 值
 
-####servers 服务器配置
+servers 服务器配置
+---
 
  Option           | Description
  -----------------|-----------------------------------
@@ -47,7 +52,8 @@
  plugin           | [插件名称][5]
  plugin_opts      | [插件参数][5]
 
-####access_control 访问控制 ([参考链接][4])
+access_control 访问控制 ([参考链接][4])
+---
 
  Option           | Description
  -----------------|-----------------------------------
@@ -60,7 +66,8 @@
  lan_target       | 内网默认代理类型, [SS_SPEC_WAN_AC.正常代理 RETURN.直接连接 SS_SPEC_WAN_FW.全局代理]
  ipt_ext          | iptables 的附加参数, 请小心设置
 
-####lan_hosts 内网主机 ([参考链接][4])
+lan_hosts 内网主机 ([参考链接][4])
+---
 
  Option           | Description
  -----------------|-----------------------------------
