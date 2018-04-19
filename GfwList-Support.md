@@ -1,7 +1,7 @@
 原理
 ---
 
-此功能是访问控制功能的扩展应用, 在 ipset `ss_spec_dst_bp` 中设置 `0.0.0.0/1` 和 `128.0.0.0/1` 后, 所有 IP 都不使用 SS 代理了, 而 ipset `ss_spec_dst_fw` 中的 IP 是会被强制使用 SS 代理的, 且 `ss_spec_dst_fw` 的优先级要高于 `ss_spec_dst_bp`, 所有可以达到使用 GfwList 的目的.  
+此功能是访问控制功能的扩展应用, 在 ipset `ss_spec_dst_bp` 中设置 `0.0.0.0/1` 和 `128.0.0.0/1` 后, 所有 IP 都不使用 SS 代理了, 而 ipset `ss_spec_dst_fw` 中的 IP 是会被强制使用 SS 代理的, 且 `ss_spec_dst_fw` 的优先级要高于 `ss_spec_dst_bp`, 所以可以达到使用 GfwList 的目的.  
 
 使用
 ---
