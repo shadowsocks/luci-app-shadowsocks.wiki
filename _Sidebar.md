@@ -6,3 +6,4 @@
    - [GfwList 支持](GfwList-Support)
    - [自动更新 Chnroute](use-crontab-to-update-the-ignore.list)
    - [自动切换服务器](Auto-Switch-Servers)
+   - [自动更新服务器 IP](Auto-Update-Servers-IP)
