@@ -5,3 +5,4 @@
  - 其他使用技巧
    - [GfwList 支持](GfwList-Support)
    - [自动更新 Chnroute](use-crontab-to-update-the-ignore.list)
+   - [自动切换服务器](Auto-Switch-Servers)
