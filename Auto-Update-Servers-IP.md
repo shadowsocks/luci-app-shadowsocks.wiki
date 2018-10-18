@@ -1,12 +1,16 @@
+0.说明
+
+如果你使用的服务器 IP 经常变动, 需要定期更新, 那么可以使用这个脚本.
+
 1.准备工作
 ```
 opkg update
 opkg install resolveip
 ```
 
-2.改写 /etc/config/shadowsocks
+2.编辑 `/etc/config/shadowsocks`
 
-在需要自动更新 IP 的 servers 下添加 `option host 'example.com'`, 自动更新脚本将根据设置的 host 解析出服务器 IP.
+在需要自动更新 IP 的 servers 下添加 `option host 'example.com'`, 脚本将根据设置的 host 解析出服务器 IP.
 
 3.保存以下内容为 shell 脚本文件
 ```sh
@@ -29,7 +33,7 @@ uci commit $NAME
 /etc/init.d/$NAME restart
 ```
 
-4.添加以下计划任务
+4.添加以下计划任务（每天 5 点）
 ```
 0      5     *     *     *     /path/to/shell-script >/dev/null 2>&1
 ```
