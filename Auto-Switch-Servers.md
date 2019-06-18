@@ -15,6 +15,7 @@ opkg install wget ca-bundle ca-certificates
 NAME=shadowsocks
 
 is_need_switch() {
+    pidof ss-redir >/dev/null || return 1
     wget --spider --quiet --timeout=10 https://www.facebook.com/
     if [ "$?" != "0" ]; then
         wget --spider --quiet --timeout=10 https://www.baidu.com/
